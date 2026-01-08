@@ -685,3 +685,337 @@
 Теперь ваша собственная модель находится в игровом пространстве и готова к дальнейшей настройке (назначению материалов, созданию коллизий, привязке к актору и префабу).
 
 ---
+
+Отлично! Это сложный, но ключевой процесс. Оформляю как подробный, структурированный мануал с чёткими шагами.
+
+---
+
+### **11. Как добавить кастомного персонажа в Mafia 2**
+
+Это подробное руководство по замене оригинальной модели персонажа на собственную с использованием связки программ: **SDS_Manager, ZModeler и Mafia Toolkit**.
+
+**Вам понадобится:**
+1.  **Mafia Toolkit**
+2.  **SDS_Manager** (отдельная утилита для работы с архивами)
+3.  **ZModeler 3** (платная программа для работы с игровыми моделями)
+4.  **Blender** (или другая 3D-программа для создания модели)
+
+---
+
+#### **11.1. Подготовка: Извлечение оригинальной модели**
+
+1.  Запустите **SDS_Manager.exe**.
+2.  Укажите путь к папке с игрой (`/Mafia 2`).
+
+<img width="549" height="37" alt="image" src="https://github.com/user-attachments/assets/c880970d-aa2e-4b60-9d9d-836a3c10cf08" />
+
+3.  В списке sds найдите и выберите тот, в котором хранится нужный NPC. Например папка, `traffic`.
+4.  Внутри списка найдите конкретную модель (например, `cdetek.sds` — детектив).
+5.  Нажмите **«Распаковать»** выбранную модель. Запомните путь к распакованным файлам.
+
+<img width="546" height="591" alt="image" src="https://github.com/user-attachments/assets/dd34677e-4693-4585-be1f-4cd023717a29" />
+
+---
+
+#### **11.2. Работа в ZModeler: Импорт и подготовка**
+
+**Шаг 1: Импорт оригинальной модели**
+1.  Запустите ZModeler.
+2.  `File > Import`. В типе файлов выберите **`Mafia`**.
+3.  В настройках импорта **отключите** `Slice to Parts`.
+4.  В Preload bundles нажмите `Add` в секции материалов и укажите путь к `Mafia2/edit/materials/`. Добавьте файл `default.mtl`.
+5.  В проводнике перейдите к распакованной папке и откройте файл модели с расширением **`.mafia`**.
+
+<img width="1024" height="598" alt="image" src="https://github.com/user-attachments/assets/bd311257-5a4d-4b50-a733-6bebab153893" />
+
+6.  Модель загрузится. Возможно, она отобразится как скелет. Чтобы увидеть полигоны, включите уровень детализации **`L0`**.
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e0e352f9-13c7-4186-9ef3-f131f72ed410" />
+
+<img width="433" height="93" alt="image" src="https://github.com/user-attachments/assets/780fd5cf-4fc0-4901-bbf4-e26ab7cf4f44" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3ba06e4d-9a76-465d-817f-c4cf9c1c7132" />
+
+7.  В дереве объектов найдите модель (`cdetek`) и **отключите отображение костей** (галочки напротив костяных объектов).
+
+<img width="194" height="151" alt="image" src="https://github.com/user-attachments/assets/f76e1e93-5144-4e2a-8939-092c9c3f1091" />
+
+**Шаг 2: Импорт вашей кастомной модели**
+1.  Подготовьте в Blender модель, **полностью соответствующую** оригиналу по пропорциям, расположению и ориентации костей (поза T-Pose).
+2.  Экспортируйте её в формате, который понимает ZModeler (например, `.fbx`).
+3.  Импортируйте свою модель в ZModeler.
+4.  **Отключите её отображение** для удобства работы.
+
+<img width="211" height="136" alt="image" src="https://github.com/user-attachments/assets/6bac98b9-2da4-4f49-9384-8f5c9b375aba" />
+
+---
+
+#### **11.3. Замена геометрии и перенос весов (Skinning)**
+
+**Цель:** «Перенести» полигоны вашей модели на скелет оригинального персонажа.
+
+**Шаг 1: Удаление оригинальной геометрии**
+1.  Переключитесь в режим **`Polygon`**.
+
+<img width="360" height="156" alt="image" src="https://github.com/user-attachments/assets/f279ce30-7e14-45b5-92a2-8dffd0f43627" />
+
+2.  На панели `Select` нажмите кнопку **`All`**.
+
+<img width="1157" height="231" alt="image" src="https://github.com/user-attachments/assets/e7163057-d0e9-401c-a4c3-afbf9c75268d" />
+
+3.  **Левой кнопкой мыши (ЛКМ)** кликните по оригинальному персонажу — его полигоны выделятся красными точками.
+
+<img width="781" height="471" alt="image" src="https://github.com/user-attachments/assets/2483cae0-75fe-4a27-b8e4-6a139b3018b5" />
+
+4.  **Правой кнопкой мыши (ПКМ)** кликните на пустом месте поля обзора — все полигоны модели выделятся полностью (красным цветом).
+
+<img width="780" height="470" alt="image" src="https://github.com/user-attachments/assets/bc2b914d-42d6-44da-8c5a-5531b5e934a1" />
+
+5.  Вернитесь в режим **`Object`**.
+
+<img width="368" height="139" alt="image" src="https://github.com/user-attachments/assets/31c64446-fd32-4236-b4e3-3216eced2f58" />
+
+**Шаг 2: Присоединение (Attach) вашей модели**
+1.  Включите отображение вашей кастомной модели.
+
+<img width="126" height="32" alt="image" src="https://github.com/user-attachments/assets/945fade5-0948-4b20-b753-9aea3deef4a3" />
+
+2.  На панели `Modify` выберите инструмент **`Attach`**.
+
+<img width="1097" height="185" alt="image" src="https://github.com/user-attachments/assets/0210d667-40a2-4acb-acc4-85f8f6fef477" />
+
+3.  **ЛКМ** по вашей модели, затем **ЛКМ** по оригинальному персонажу. Ваша модель присоединится к оригинальному объекту.
+4.  Отключите инструмент `Attach`.
+
+**Шаг 3: Удаление старой геометрии**
+1.  Снова перейдите в режим **`Polygon`**.
+2.  Убедитесь, что теперь **ваша модель не выделена**, а **оригинальная геометрия выделена полностью** (красным).
+
+<img width="779" height="467" alt="image" src="https://github.com/user-attachments/assets/11f9fc0b-267a-48fe-9692-49e7db5c4d01" />
+
+3.  На панели `Modify` выберите **`Delete`**.
+
+<img width="1102" height="182" alt="image" src="https://github.com/user-attachments/assets/42f8a82a-ea27-4c7b-a00b-2fba95942a40" />
+
+4.  **ЛКМ** на пустом месте — старая геометрия удалится. Останется ваш меш, привязанный к оригинальному скелету.
+
+<img width="778" height="473" alt="image" src="https://github.com/user-attachments/assets/2be35dd0-deb7-476e-ad0e-62d581c3b9a2" />
+
+**Шаг 4: Копирование весов (Skin Weights)**
+1.  Снова **импортируйте** оригинального персонажа `cdetek.mafia` как отдельный объект для донора весов.
+
+<img width="282" height="234" alt="image" src="https://github.com/user-attachments/assets/649bf0dc-1782-45b9-8aa9-14c87c17c3bd" />
+
+2.  Перейдите на вкладку **`Rigging`**.
+3.  Выберите первый инструмент.
+
+<img width="1086" height="177" alt="image" src="https://github.com/user-attachments/assets/a5e33f11-800f-4cce-8f79-738bb36ff4b0" />
+
+4.  **ЛКМ** по оригинальной модели-донору, затем **ЛКМ** по вашей модели. Веса скопируются.
+
+<img width="780" height="470" alt="image" src="https://github.com/user-attachments/assets/7231cf70-d34e-41e5-9f75-80cdf0480aa0" />
+
+<img width="350" height="56" alt="image" src="https://github.com/user-attachments/assets/d10a6b19-6313-4a60-85ce-1713c73e60e2" />
+
+5.  Отключите или скройте модель-донор.
+
+<img width="231" height="163" alt="image" src="https://github.com/user-attachments/assets/f0fceffa-a890-4217-9846-0b4e3a3daaf5" />
+
+**Шаг 5: Исправление нормалей (Smoothing)**
+1.  Перейдите на вкладку **`Surface`**.
+2.  Выберите вкладку **`Normals`** и первый инструмент (`Calculates Normals`).
+3.  Переключитесь в режим выделения **`Edge`**.
+
+<img width="1106" height="152" alt="image" src="https://github.com/user-attachments/assets/c40198a4-a77d-4019-91fc-815544dcd68b" />
+
+4.  В `Select` снова нажмите **`All`**, чтобы выделить все рёбра вашей модели.
+
+<img width="1099" height="188" alt="image" src="https://github.com/user-attachments/assets/808d2e09-4476-4fed-a741-aadc54a13ff6" />
+
+<img width="780" height="472" alt="image" src="https://github.com/user-attachments/assets/2ca371cc-b0d2-4e72-94cb-1305d8d5a567" />
+
+5.  Отключите `All` и снова нажмите на инструмент исправления нормалей.
+6.  **ЛКМ** на пустом месте поля обзора. Нормали сбросятся, уйдёт «зазубренность».
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c5a2bb50-ad0e-4814-9629-09fef1bd5489" />
+
+---
+
+#### **11.4. Настройка материалов и экспорт**
+
+**Шаг 1: Настройка материалов**
+1.  Откройте **`Material Browser`**.
+
+<img width="401" height="115" alt="image" src="https://github.com/user-attachments/assets/c5f45b5e-cb1f-4c34-8b10-b33c62d2e96a" />
+
+2.  Выделите все материалы, назначенные на вашей модели.
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d79055a1-abb6-41e4-9998-55b683633649" />
+
+3.  В настройках каждого материала в поле **`Shader`** выберите пункт, Mafia 2, `Mafia 2/diff`. Это приведёт материал к нужному формату.
+
+<img width="318" height="317" alt="image" src="https://github.com/user-attachments/assets/12833b03-142b-457a-9918-3f795f7423b5" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7d6746c1-37f1-400a-bedb-644d02620cd6" />
+
+**Шаг 2: Подготовка к экспорту**
+1.  Скопируйте оригинальный файл **`.mafia`** из распакованной папки на **Рабочий стол** в новую папку с английским названием.
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/855eafb2-7fa7-4377-933c-8052eaa3a4e3" />
+
+2.  Это будет целевая папка для экспорта.
+
+<img width="1653" height="1033" alt="image" src="https://github.com/user-attachments/assets/9b55563e-21a3-4549-992e-9d56f36ed66b" />
+
+**Шаг 3: Экспорт модели**
+1.  В ZModeler: `File > Export`.
+2.  Тип файла выберите **`.mafia`**.
+
+<img width="1023" height="600" alt="image" src="https://github.com/user-attachments/assets/3d9b7eda-e3a1-4ac5-be09-aae8308680b0" />
+
+3.  Укажите путь к папке на Рабочем столе и выберите скопированный ранее файл `.mafia`. Подтвердите замену.
+
+<img width="353" height="131" alt="image" src="https://github.com/user-attachments/assets/6dff55b7-7a14-4e66-9e6c-353b8b7e815e" />
+
+**❗ Возможная ошибка при экспорте:**
+`Can not compact blend mesh on material "Charlie". Detach polygons on this material. file:exportblendmesh.cpp line:877`
+
+<img width="818" height="138" alt="image" src="https://github.com/user-attachments/assets/99b901c7-68b1-4d72-a249-ae8c05f5a434" />
+
+Программа указывает на проблемный материал (`Charlie` в примере).
+
+**Решение:**
+1.  Включите режим **`Polygon`**.
+
+<img width="331" height="106" alt="image" src="https://github.com/user-attachments/assets/98ab5465-d42c-4792-b484-475b0e904731" />
+
+5.  Зайдите в `Material Browser` оставьте видимым только проблемный материал.
+
+<img width="923" height="770" alt="image" src="https://github.com/user-attachments/assets/6c8f42e6-55c2-4bfe-868b-670c49ed450e" />
+
+<img width="781" height="472" alt="image" src="https://github.com/user-attachments/assets/f248d66e-a91b-4fcf-ad2f-2af0e46fe83f" />
+
+6.  Включите инструмент **`Separated`**.
+
+<img width="1095" height="165" alt="image" src="https://github.com/user-attachments/assets/2cedae07-383a-48db-a9fe-4c309f57da9b" />
+
+7.  **Выделите ЛКМ одну часть модели с этим материалом** (например, руку).
+
+<img width="783" height="471" alt="image" src="https://github.com/user-attachments/assets/7f7397fa-3a22-4dc8-a21c-b69c90b6f27c" />
+
+8.  В `Material Browser` выделите исходный материал и нажмите **`Copy`**. Создастся его копия.
+
+<img width="510" height="721" alt="image" src="https://github.com/user-attachments/assets/4f1a519c-8ee4-4d13-bb2e-cb56fa803642" />
+
+<img width="251" height="151" alt="image" src="https://github.com/user-attachments/assets/386f9027-f480-40d7-9679-9045e8c718cf" />
+
+9.  **Перетащите новый скопированный материал из браузера прямо на название выделенной группы полигонов в сцене.** Этим полигонам назначится новый материал.
+
+<img width="219" height="53" alt="image" src="https://github.com/user-attachments/assets/af71a799-5caf-43d6-b86f-0642941d6e9e" />
+
+<img width="237" height="141" alt="image" src="https://github.com/user-attachments/assets/9fca16c9-b026-4b14-a1ba-3a7301ed3c28" />
+
+<img width="224" height="45" alt="image" src="https://github.com/user-attachments/assets/efd1f02c-e97d-4356-84bb-47650e16b536" />
+
+10. Отключите видимость нового материала.
+
+<img width="247" height="148" alt="image" src="https://github.com/user-attachments/assets/79051bb4-e454-49ab-adca-a7dcbcb20393" />
+
+<img width="780" height="476" alt="image" src="https://github.com/user-attachments/assets/6bf33a85-8dd9-439b-865b-3656002f15a4" />
+
+
+11. Повторяйте шаги 7-10, **разделяя** исходный материал на несколько новых для разных частей тела, пока экспорт не пройдёт успешно.
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/60ed114f-0c04-4f36-ad28-b36e42a7ceee" />
+
+<img width="1022" height="599" alt="image" src="https://github.com/user-attachments/assets/89f7589f-4650-4ddd-940e-40ecff3bd191" />
+
+<img width="1361" height="1028" alt="image" src="https://github.com/user-attachments/assets/6277009b-1235-41fa-9c6d-1f9b8d98ac5f" />
+
+---
+
+#### **11.5. Запаковка и финальная настройка в Mafia Toolkit**
+
+**Шаг 1: Запаковка в SDS_Manager**
+1.  Вернитесь в **SDS_Manager**.
+2.  Выберите исходный файл (`cdetek.sds`).
+
+<img width="546" height="607" alt="image" src="https://github.com/user-attachments/assets/141a5930-5515-4e50-a41f-cf242c22bee6" />
+
+3.  Откройте папку, куда экспортировали модель (папка на Рабочем столе).
+
+<img width="1359" height="1025" alt="image" src="https://github.com/user-attachments/assets/92996f8c-2497-407d-92f3-d775e4aadd4b" />
+
+4.  **Перенесите из вашей папки где вы экспотировали через zmodeler в папку с оригинальным персонажем, кидайте все файлы с заменой кроме:**
+    *   Исходного `.mafia` файла
+    *   Файла `.mtl`
+    *   Файла `.bak`
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c27a32c1-0ff6-4886-9ead-527cdd566a3e" />
+
+5.  **Обновите список файлов** в SDS_Manager.
+
+<img width="552" height="608" alt="image" src="https://github.com/user-attachments/assets/f00e54a7-3fde-43ff-8caa-4a7517b3108a" />
+
+6.  Нажмите **«Запаковать»**. Повторите операцию для надёжности.
+
+**Шаг 2: Назначение текстур в Mafia Toolkit**
+1.  Запустите **Mafia Toolkit**, откройте и **распакуйте** изменённый sds (`cdetek.sds`).
+
+<img width="395" height="24" alt="image" src="https://github.com/user-attachments/assets/8d6c187f-9c05-40f2-b688-56fcab93cb27" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5d5f3c77-7fdb-4b9e-9274-738cccae19dd" />
+
+2.  В распакованной папке удалите старые текстуры оригинальной модели.
+
+<img width="477" height="448" alt="image" src="https://github.com/user-attachments/assets/46605877-5726-4f0c-9cc1-1a35fa23cf29" />
+
+<img width="535" height="257" alt="image" src="https://github.com/user-attachments/assets/19106792-9234-49bb-95f7-69bdf281fb57" />
+
+3.  Добавьте **ваши текстуры** в ту же папку.
+
+<img width="506" height="419" alt="image" src="https://github.com/user-attachments/assets/863c0de1-f41b-4735-a763-8784ee5772e0" />
+
+4.  Откройте файл **`default.mtl`** (или соответствующий файл материалов) через **Material Editor**.
+
+<img width="445" height="223" alt="image" src="https://github.com/user-attachments/assets/67ebca87-55a7-4d0d-86d6-1fcbe767adf3" />
+
+5.  В меню выберите **`Debug Tools > Add Materials`**.
+
+<img width="917" height="523" alt="image" src="https://github.com/user-attachments/assets/009afaa1-b88b-4264-b6aa-58ae462a03ec" />
+
+6.  Укажите папку с вашими текстурами, настройте необходимые флаги и нажмите **`OK`**. Материалы обновятся.
+
+<img width="1208" height="723" alt="image" src="https://github.com/user-attachments/assets/02d21a83-66ad-4a12-bdb5-3dbbe7e2932d" />
+
+<img width="667" height="664" alt="image" src="https://github.com/user-attachments/assets/f9dd6b6a-7bc1-4930-ae87-c0aee9b1e2cb" />
+
+<img width="921" height="525" alt="image" src="https://github.com/user-attachments/assets/07ffe279-bf93-47bb-b6ae-a921e76eb104" />
+
+**Шаг 3: Назначение материалов модели**
+1.  В распакованной папке через проводник Toolkit найдите и откройте файл модели **`FrameResource.fr`**.
+
+<img width="434" height="414" alt="image" src="https://github.com/user-attachments/assets/8699dfe3-9e02-4747-aa78-604704a955c6" />
+
+2.  В открывшемся редакторе перейдите на вкладку **`Model Materials`**.
+3.  Для каждого слота материала выберите из списка **ваши новые материалы**.
+
+<img width="1920" height="1079" alt="image" src="https://github.com/user-attachments/assets/24e3a35c-198a-4457-ade5-bf7911fdfd8f" />
+
+4.  **Сохраните** файл.
+
+<img width="183" height="142" alt="image" src="https://github.com/user-attachments/assets/1d4fb60b-a10e-42a8-9bdd-dda9badc7fa0" />
+
+**Шаг 4: Финальная запаковка**
+1.  Вернитесь в главное окно Mafia Toolkit.
+2.  Используйте функцию **`Tools > Pack Files`** или контекстное меню для запаковки sds.
+
+<img width="471" height="94" alt="image" src="https://github.com/user-attachments/assets/3852ad4f-1dd4-4d88-a0a6-a0dc16c34375" />
+
+3.  Ваш кастомный персонаж готов! Запустите игру, чтобы проверить его.
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/70fc8028-a5f1-415e-a036-780eafbb13aa" />
+
+--- 
+
+**Важно:** Это сложный процесс, требующий внимательности на каждом этапе. Сохраняйте резервные копии файлов перед внесением изменений.
